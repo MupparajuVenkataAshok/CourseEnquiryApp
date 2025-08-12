@@ -1,0 +1,69 @@
+﻿@model CourseEnquiryApp.Models.Enquiry
+
+<div class="container mt-5 p-4 rounded shadow" style="background-color: #f8f9fa; max-width: 800px;">
+    <h2 class="mb-4 text-center text-primary fw-bold">Course Enquiry Form</h2>
+
+    <form asp-action="Create" method="post" class="needs-validation" novalidate>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="Name" class="form-label fw-semibold">Full Name</label>
+                <input asp-for="Name" class="form-control border-primary" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label fw-semibold">Email</label>
+                <input asp-for="Email" class="form-control border-primary" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="Gender" class="form-label fw-semibold">Gender</label>
+                @Html.DropDownListFor(m => m.Gender, new SelectList(new[] { "Male", "Female", "Other" }), "-- Select Gender --", new { @class = "form-select border-primary" })
+                <span asp-validation-for="Gender" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DateOfBirth" class="form-label fw-semibold">Date of Birth</label>
+                @Html.TextBoxFor(m => m.DateOfBirth, new { type = "date", @class = "form-control border-primary" })
+                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="Qualification" class="form-label fw-semibold">Qualification</label>
+                @Html.TextBoxFor(m => m.Qualification, new { @class = "form-control border-primary" })
+                <span asp-validation-for="Qualification" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PreferredTiming" class="form-label fw-semibold">Preferred Timing</label>
+                @Html.DropDownListFor(m => m.PreferredTiming, new SelectList(new[] { "Morning", "Afternoon", "Evening" }), "-- Select Timing --", new { @class = "form-select border-primary" })
+                <span asp-validation-for="PreferredTiming" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="chooseCourse" class="form-label fw-semibold">Choose Course</label>
+            @Html.DropDownListFor(m => m.chooseCourse, new SelectList(new[] { "Java FullStack", "Python FullStack", ".NET" }), "-- Select Course --", new { @class = "form-select border-primary" })
+            <span asp-validation-for="chooseCourse" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Comments" class="form-label fw-semibold">Comments</label>
+            @Html.TextAreaFor(m => m.Comments, new { @class = "form-control border-primary", rows = 3 })
+        </div>
+
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg shadow-sm"
+                    style="background-color: #0d6efd; border: none;">
+                Submit
+            </button>
+        </div>
+    </form>
+</div>
+
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}
